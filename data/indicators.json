@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:53:19+09:00",
+  "generated_at": "2026-12-22T08:53:56+09:00",
   "sample": false,
   "categories": [
     {
@@ -1981,7 +1981,7 @@
           "value": 2.733
         }
       ],
-      "fetched_at": "2026-12-22T08:53:19+09:00",
+      "fetched_at": "2026-12-22T08:53:56+09:00",
       "error": null,
       "latest": {
         "date": "2026-12",
@@ -2009,7 +2009,7 @@
       ],
       "source": "手入力（data/manual）",
       "history": [],
-      "fetched_at": "2026-12-22T08:53:19+09:00",
+      "fetched_at": "2026-12-22T08:53:56+09:00",
       "error": null
     },
     {
@@ -2021,7 +2021,7 @@
       "related": [],
       "source": "手入力（data/manual）",
       "history": [],
-      "fetched_at": "2026-12-22T08:53:19+09:00",
+      "fetched_at": "2026-12-22T08:53:56+09:00",
       "error": null
     },
     {
@@ -2093,7 +2093,7 @@
       ],
       "source": "手入力（data/manual）",
       "history": [],
-      "fetched_at": "2026-12-22T08:53:19+09:00",
+      "fetched_at": "2026-12-22T08:53:56+09:00",
       "error": null
     }
   ]
