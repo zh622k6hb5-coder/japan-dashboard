@@ -1,0 +1,11 @@
+# 記事本文（著作物）はリポジトリに入れない
+data/inbox/*
+!data/inbox/README.md
+.env
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+web/node_modules/
+web/.next/
+web/out/

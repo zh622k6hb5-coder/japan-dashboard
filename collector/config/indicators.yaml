@@ -1,0 +1,122 @@
+# 表示する指標の定義
+#
+# source の種類:
+#   estat     … e-Stat API（政府統計）。stats_data_id と filters を指定
+#   mof_jgb   … 財務省の国債金利CSV
+#   reinfolib … 国交省 不動産情報ライブラリ（取引価格）
+#   manual    … data/manual/<id>.csv を手で更新（API がない指標用）
+#
+# e-Stat の stats_data_id と filters は統計表によって異なります。
+#   python -m jpdash estat-search "消費者物価指数"   … 統計表を探す
+#   python -m jpdash estat-meta <stats_data_id>      … 絞り込みコードを調べる
+# で確認してから書き換えてください。「要確認」とある行は未検証です。
+
+categories:
+  - id: finance
+    name: 金融
+  - id: politics
+    name: 政治
+  - id: realestate
+    name: 不動産
+  - id: food
+    name: 食品・物価
+  - id: population
+    name: 人口
+
+indicators:
+  # ---------- 金融 ----------
+  - id: jgb10y
+    category: finance
+    name: 10年国債利回り
+    unit: "%"
+    description: 国が10年間お金を借りるときの金利。住宅ローン（固定）や企業の借入金利の目安になる。
+    source:
+      type: mof_jgb
+      maturity: 10年
+      aggregate: monthly_last   # 日次データを月末値にまとめる
+    related: [policy_rate, land_price_tokyo]
+
+  - id: policy_rate
+    category: finance
+    name: 政策金利（日銀）
+    unit: "%"
+    description: 日本銀行が決める基準の金利。上がると預金金利やローン金利も上がりやすい。
+    source:
+      type: manual   # data/manual/policy_rate.csv（決定会合ごとに更新）
+    related: [jgb10y]
+
+  # ---------- 政治 ----------
+  - id: cabinet_approval
+    category: politics
+    name: 内閣支持率
+    unit: "%"
+    description: 報道機関の世論調査による内閣の支持率。どの調査を使うか決めて、同じ調査で比べること。
+    source:
+      type: manual   # data/manual/cabinet_approval.csv
+    related: []
+
+  # ---------- 不動産 ----------
+  - id: land_price_tokyo
+    category: realestate
+    name: 東京都 中古マンション取引価格（㎡単価の中央値）
+    unit: 万円/㎡
+    description: 実際に売買された中古マンションの価格。金利や人口の流入に影響される。
+    source:
+      type: reinfolib
+      area: "13"            # 都道府県コード（13=東京都）
+      property_type: 中古マンション等
+      years_back: 5
+    related: [jgb10y, population_total]
+
+  # ---------- 食品・物価 ----------
+  - id: cpi_total
+    category: food
+    name: 消費者物価指数（総合・前年同月比）
+    unit: "%"
+    description: 買い物で払う値段が1年前と比べてどれだけ上がったか。
+    source:
+      type: estat
+      stats_data_id: "0003427113"   # 要確認：2020年基準 CPI 全国・月次
+      filters:
+        cdTab: "3"                  # 要確認：前年同月比
+        cdCat01: "0001"             # 要確認：総合
+        cdArea: "00000"             # 全国
+    related: [cpi_food, jgb10y]
+
+  - id: cpi_food
+    category: food
+    name: 消費者物価指数（食料・前年同月比）
+    unit: "%"
+    description: 食料品の値段が1年前と比べてどれだけ上がったか。円安や天候の影響を受けやすい。
+    source:
+      type: estat
+      stats_data_id: "0003427113"   # 要確認
+      filters:
+        cdTab: "3"                  # 要確認
+        cdCat01: "0002"             # 要確認：食料
+        cdArea: "00000"
+    related: [cpi_total]
+
+  # ---------- 人口 ----------
+  - id: population_total
+    category: population
+    name: 総人口
+    unit: 万人
+    description: 日本に住んでいる人の数（推計）。2008年ごろをピークに減り続けている。
+    source:
+      type: estat
+      stats_data_id: "0003448228"   # 要確認：人口推計 各月1日現在
+      filters:
+        cdCat01: "000"              # 要確認：男女計
+        cdCat02: "000"              # 要確認：総人口
+      scale: 0.1                    # 千人 → 万人
+    related: [aging_rate]
+
+  - id: aging_rate
+    category: population
+    name: 高齢化率（65歳以上の割合）
+    unit: "%"
+    description: 人口のうち65歳以上の人の割合。年金・医療費や働き手の数に関わる。
+    source:
+      type: manual   # 要確認の統計表IDが決まるまで手入力
+    related: [population_total]

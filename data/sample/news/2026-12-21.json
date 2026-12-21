@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-21",
+  "articles": [
+    {
+      "id": "s1",
+      "title": "（サンプル）記事タイトル：金利に関するニュース",
+      "url": null,
+      "source": "サンプル",
+      "published": "2026-12-21",
+      "origin": "inbox",
+      "summary": "記事の要約がここに入ります。",
+      "category": "finance",
+      "importance": 4,
+      "why_it_matters": "住宅ローンを組む人に影響します（サンプル）。",
+      "related_indicators": [
+        "policy_rate",
+        "jgb10y"
+      ],
+      "keywords": [
+        "金利"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "（サンプル）記事タイトル：食品の値上げ",
+      "url": null,
+      "source": "サンプル",
+      "published": "2026-12-21",
+      "origin": "rss",
+      "summary": "記事の要約がここに入ります。",
+      "category": "food",
+      "importance": 3,
+      "why_it_matters": "毎日の食費に関係します（サンプル）。",
+      "related_indicators": [
+        "cpi_food"
+      ],
+      "keywords": [
+        "値上げ"
+      ]
+    }
+  ]
+}
