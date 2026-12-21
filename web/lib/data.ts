@@ -54,12 +54,12 @@ export type Brief = {
 
 const DATA = path.resolve(process.cwd(), "..", "data");
 
+// 実データ（data/indicators.json）があれば data/ だけを使い、サンプルとは混ぜない
+const DIR = fs.existsSync(path.join(DATA, "indicators.json")) ? DATA : path.join(DATA, "sample");
+
 function read<T>(name: string): T | null {
-  for (const dir of [DATA, path.join(DATA, "sample")]) {
-    const p = path.join(dir, name);
-    if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, "utf-8")) as T;
-  }
-  return null;
+  const p = path.join(DIR, name);
+  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, "utf-8")) as T) : null;
 }
 
 export function getIndicators(): IndicatorsFile {

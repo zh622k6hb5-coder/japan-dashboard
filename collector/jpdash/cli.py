@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 
 
@@ -28,12 +29,15 @@ def main(argv: list[str] | None = None) -> None:
         failed = [i["id"] for i in data["indicators"] if i["error"]]
         if failed:
             logging.warning("取得できなかった指標: %s（前回の値を残しています）", ", ".join(failed))
-    if a.command in ("news", "daily"):
+    use_ai = a.command in ("news", "brief") or bool(os.environ.get("ANTHROPIC_API_KEY"))
+    if a.command == "daily" and not use_ai:
+        logging.info("ANTHROPIC_API_KEY がないので、ニュース要約と解説は飛ばします（統計データだけ更新）")
+    if a.command == "news" or (a.command == "daily" and use_ai):
         from jpdash.news import analyze
 
         day = analyze.run()
         logging.info("今日の記事: %d件", len(day["articles"]))
-    if a.command in ("brief", "daily"):
+    if a.command == "brief" or (a.command == "daily" and use_ai):
         from jpdash import brief
 
         logging.info("解説: %s", brief.run()["headline"])
