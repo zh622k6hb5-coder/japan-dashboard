@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:53:56+09:00",
+  "generated_at": "2026-12-23T07:44:59+09:00",
   "sample": false,
   "categories": [
     {
@@ -1978,25 +1978,25 @@
         },
         {
           "date": "2026-12",
-          "value": 2.733
+          "value": 2.744
         }
       ],
-      "fetched_at": "2026-12-22T08:53:56+09:00",
+      "fetched_at": "2026-12-23T07:44:59+09:00",
       "error": null,
       "latest": {
         "date": "2026-12",
-        "value": 2.733
+        "value": 2.744
       },
       "previous": {
         "date": "2026-11",
         "value": 2.71
       },
-      "change": 0.023,
+      "change": 0.034,
       "year_ago": {
         "date": "2025-12",
         "value": 2.066
       },
-      "change_yoy": 0.667
+      "change_yoy": 0.678
     },
     {
       "id": "policy_rate",
@@ -2009,7 +2009,7 @@
       ],
       "source": "手入力（data/manual）",
       "history": [],
-      "fetched_at": "2026-12-22T08:53:56+09:00",
+      "fetched_at": "2026-12-23T07:44:59+09:00",
       "error": null
     },
     {
@@ -2021,7 +2021,7 @@
       "related": [],
       "source": "手入力（data/manual）",
       "history": [],
-      "fetched_at": "2026-12-22T08:53:56+09:00",
+      "fetched_at": "2026-12-23T07:44:59+09:00",
       "error": null
     },
     {
@@ -2093,7 +2093,7 @@
       ],
       "source": "手入力（data/manual）",
       "history": [],
-      "fetched_at": "2026-12-22T08:53:56+09:00",
+      "fetched_at": "2026-12-23T07:44:59+09:00",
       "error": null
     }
   ]
