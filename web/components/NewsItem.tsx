@@ -7,7 +7,7 @@ export default function NewsItem({ a, categoryName }: { a: Article; categoryName
     <article className="news">
       <div className="news-meta">
         {categoryName && <span className="chip">{categoryName}</span>}
-        <span aria-label={`重要度 ${a.importance}`}>重要度 {STARS[a.importance] ?? a.importance}</span>
+        {!a.pending && <span aria-label={`重要度 ${a.importance}`}>重要度 {STARS[a.importance] ?? a.importance}</span>}
         <span>{a.source}</span>
       </div>
       <h3 className="news-title">
@@ -19,11 +19,17 @@ export default function NewsItem({ a, categoryName }: { a: Article; categoryName
           a.title
         )}
       </h3>
-      <p>{a.summary}</p>
-      <p className="news-why">
-        <strong>暮らしへの関係：</strong>
-        {a.why_it_matters}
-      </p>
+      {a.pending ? (
+        <p className="news-why">要約を準備中です。</p>
+      ) : (
+        <>
+          <p>{a.summary}</p>
+          <p className="news-why">
+            <strong>暮らしへの関係：</strong>
+            {a.why_it_matters}
+          </p>
+        </>
+      )}
     </article>
   );
 }

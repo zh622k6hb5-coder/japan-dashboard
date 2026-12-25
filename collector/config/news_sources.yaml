@@ -14,3 +14,15 @@ rss: []
 #    max_items: 20
 
 inbox: true
+
+# 3) html_lists: RSS がないサイトのトップページから、新着の見出しとリンクだけを集める。
+#    要約は Claude の予約作業（毎朝）が付ける。
+html_lists:
+  - name: R.E.port（不動産流通研究所）
+    url: https://www.re-port.net/
+    link_pattern: '^/article/news/(\d+)/$'
+    id_prefix: report-
+    category: realestate
+    recent_window: 100   # 最新の記事番号から100以内だけ（古い人気記事を除く）
+    strip_prefixes: [不動産ニュース, 記者の目]
+    max_items: 30

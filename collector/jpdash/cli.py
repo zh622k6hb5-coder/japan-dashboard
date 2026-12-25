@@ -2,7 +2,8 @@
   python -m jpdash indicators          指標を取得して data/indicators.json を更新
   python -m jpdash news                ニュースを取り込み・要約して data/news/<日付>.json を更新
   python -m jpdash brief               今日の解説 data/brief.json を作る
-  python -m jpdash daily               上の3つを順に実行（毎日の自動実行用）
+  python -m jpdash headlines           RSS のないサイトから新着の見出しを集める
+  python -m jpdash daily               見出し・指標・（AIキーがあれば）要約と解説を順に実行
   python -m jpdash estat-search 語句   e-Stat の統計表を探す
   python -m jpdash estat-meta ID       統計表の絞り込みコードを表示
 """
@@ -18,7 +19,7 @@ import sys
 def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     p = argparse.ArgumentParser(prog="jpdash", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["indicators", "news", "brief", "daily", "estat-search", "estat-meta"])
+    p.add_argument("command", choices=["indicators", "news", "brief", "daily", "headlines", "estat-search", "estat-meta"])
     p.add_argument("arg", nargs="?")
     a = p.parse_args(argv)
 
@@ -29,6 +30,10 @@ def main(argv: list[str] | None = None) -> None:
         failed = [i["id"] for i in data["indicators"] if i["error"]]
         if failed:
             logging.warning("取得できなかった指標: %s（前回の値を残しています）", ", ".join(failed))
+    if a.command in ("headlines", "daily"):
+        from jpdash.news import headlines
+
+        logging.info("新着見出し: %d件", headlines.run())
     use_ai = a.command in ("news", "brief") or bool(os.environ.get("ANTHROPIC_API_KEY"))
     if a.command == "daily" and not use_ai:
         logging.info("ANTHROPIC_API_KEY がないので、ニュース要約と解説は飛ばします（統計データだけ更新）")

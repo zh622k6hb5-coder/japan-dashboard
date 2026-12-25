@@ -40,6 +40,7 @@ export type Article = {
   why_it_matters: string;
   related_indicators: string[];
   keywords: string[];
+  pending?: boolean;
 };
 export type Brief = {
   date: string;
